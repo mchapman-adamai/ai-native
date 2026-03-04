@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>adam.ai — Multi-Org Login Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+
+    <!-- ===== P0 — Prototype Hub (not a product screen) ===== -->
+    <section id="screen-platform" class="screen active proto-hub">
+      <div class="proto-hub__inner">
+        <div class="proto-hub__badge">Prototype</div>
+        <h1 class="proto-hub__title">Multi-Org Login &amp; Account Configuration</h1>
+        <p class="proto-hub__desc">This prototype covers two experiences. Choose one to explore.</p>
+
+        <div class="proto-hub__options">
+          <button class="proto-hub__card" id="pick-web">
+            <div class="proto-hub__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17.25v1.007a3 3 0 01-.879 2.122L7.5 21h9l-.621-.621A3 3 0 0115 18.257V17.25m6-12V15a2.25 2.25 0 01-2.25 2.25H5.25A2.25 2.25 0 013 15V5.25A2.25 2.25 0 015.25 3h13.5A2.25 2.25 0 0121 5.25z"/></svg>
+            </div>
+            <div class="proto-hub__card-body">
+              <div class="proto-hub__card-label">Web Login</div>
+              <div class="proto-hub__card-desc">Browser-based multi-org sign-in, org chooser, MFA &amp; SSO</div>
+            </div>
+            <div class="proto-hub__card-arrow">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+            </div>
+          </button>
+
+          <button class="proto-hub__card" id="pick-ipad">
+            <div class="proto-hub__card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="32" height="32"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5h3m-6.75 2.25h10.5a2.25 2.25 0 002.25-2.25V4.5a2.25 2.25 0 00-2.25-2.25H6.75A2.25 2.25 0 004.5 4.5v15a2.25 2.25 0 002.25 2.25z"/></svg>
+            </div>
+            <div class="proto-hub__card-body">
+              <div class="proto-hub__card-label">iPad App</div>
+              <div class="proto-hub__card-desc">Tablet account configuration, offline access &amp; tile management</div>
+            </div>
+            <div class="proto-hub__card-arrow">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M7.21 14.77a.75.75 0 01.02-1.06L11.168 10 7.23 6.29a.75.75 0 111.04-1.08l4.5 4.25a.75.75 0 010 1.08l-4.5 4.25a.75.75 0 01-1.06-.02z" clip-rule="evenodd"/></svg>
+            </div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S0 — Sign In ===== -->
+    <section id="screen-login" class="screen">
+      <div class="card card--login">
+        <div class="logo">
+          <div class="logo-icon">a</div>
+          <span class="logo-text">adam.ai</span>
+        </div>
+        <h1>Sign in to your account</h1>
+        <p class="subtitle">Your account may belong to multiple organizations.<br>You'll choose after signing in.</p>
+
+        <form id="login-form" autocomplete="off">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter your password" required>
+          </div>
+          <div id="login-error" class="error-msg" hidden></div>
+          <button type="submit" class="btn btn--primary btn--full">Sign in</button>
+        </form>
+
+        <div class="secondary-links">
+          <a href="#" onclick="return false">Forgot password?</a>
+          <span class="dot">&middot;</span>
+          <a href="#" onclick="return false">Contact support</a>
+        </div>
+
+        <div class="demo-hints">
+          <p class="demo-hints__title">Demo credentials</p>
+          <div class="demo-hint" data-email="martin@adam.ai">
+            <strong>martin@adam.ai</strong> / password &mdash; Multi-org (Apple, HSBC, Acme, ADCB)
+          </div>
+          <div class="demo-hint" data-email="single@adam.ai">
+            <strong>single@adam.ai</strong> / password &mdash; Single org
+          </div>
+          <div class="demo-hint" data-email="new@adam.ai">
+            <strong>new@adam.ai</strong> / password &mdash; No orgs
+          </div>
+        </div>
+
+        <div class="secondary-links" style="margin-top:24px">
+          <a href="#" id="login-back-platform">Back to prototype menu</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S1 — Organization Chooser ===== -->
+    <section id="screen-chooser" class="screen">
+      <div class="card card--chooser">
+        <div class="logo-small">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="logo-text">adam.ai</span>
+        </div>
+        <h1>Choose an organization</h1>
+        <p class="subtitle">Signed in as <strong id="chooser-email"></strong>. Select where you want to go.</p>
+
+        <div class="search-box" id="search-box" hidden>
+          <svg class="search-icon" viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+          <input type="text" id="org-search" placeholder="Search organizations...">
+        </div>
+
+        <div id="org-list" class="org-list"></div>
+
+        <div class="secondary-links">
+          <a href="#" id="chooser-signout">Sign out</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S1b — Single-Org Auto-Route ===== -->
+    <section id="screen-autoroute" class="screen">
+      <div class="card card--centered">
+        <div class="spinner"></div>
+        <p class="loading-text">Signing you in to <strong id="autoroute-org"></strong>...</p>
+      </div>
+    </section>
+
+    <!-- ===== S1c — No-Org State ===== -->
+    <section id="screen-no-org" class="screen">
+      <div class="card card--centered">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="48" height="48"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 003.741-.479 3 3 0 00-4.682-2.72m.94 3.198l.001.031c0 .225-.012.447-.037.666A11.944 11.944 0 0112 21c-2.17 0-4.207-.576-5.963-1.584A6.062 6.062 0 016 18.719m12 0a5.971 5.971 0 00-.941-3.197m0 0A5.995 5.995 0 0012 12.75a5.995 5.995 0 00-5.058 2.772m0 0a3 3 0 00-4.681 2.72 8.986 8.986 0 003.74.477m.94-3.197a5.971 5.971 0 00-.94 3.197M15 6.75a3 3 0 11-6 0 3 3 0 016 0zm6 3a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0zm-13.5 0a2.25 2.25 0 11-4.5 0 2.25 2.25 0 014.5 0z"/></svg>
+        </div>
+        <h2>No organizations found</h2>
+        <p class="subtitle">You don't currently have access to any organizations.</p>
+        <div class="btn-group">
+          <a href="#" class="btn btn--outline" onclick="return false">Contact your administrator</a>
+          <a href="#" id="noorg-signout" class="btn btn--ghost">Sign out</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S2a — MFA Challenge ===== -->
+    <section id="screen-mfa" class="screen">
+      <div class="card card--mfa">
+        <div class="logo-small">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="logo-text">adam.ai</span>
+        </div>
+        <div class="shield-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+        </div>
+        <h1>Verify it's you</h1>
+        <p class="subtitle"><strong id="mfa-org-name"></strong> requires two-factor authentication.</p>
+
+        <form id="mfa-form" autocomplete="off">
+          <div class="field">
+            <label for="mfa-code">Enter 6-digit code</label>
+            <input type="text" id="mfa-code" class="mfa-input" placeholder="000000" maxlength="6" inputmode="numeric" pattern="[0-9]*">
+          </div>
+          <div id="mfa-error" class="error-msg" hidden></div>
+          <button type="submit" class="btn btn--primary btn--full">Verify</button>
+        </form>
+
+        <div class="secondary-links">
+          <a href="#" id="mfa-back">Back to organizations</a>
+        </div>
+
+        <p class="hint-text">Hint: enter <strong>123456</strong> to verify</p>
+      </div>
+    </section>
+
+    <!-- ===== S2b — SSO Redirect ===== -->
+    <section id="screen-sso" class="screen">
+      <div class="card card--sso">
+        <div class="logo-small">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="logo-text">adam.ai</span>
+        </div>
+        <div class="sso-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 5.25a3 3 0 013 3m3 0a6 6 0 01-7.029 5.912c-.563-.097-1.159.026-1.563.43L10.5 17.25H8.25v2.25H6v2.25H2.25v-2.818c0-.597.237-1.17.659-1.591l6.499-6.499c.404-.404.527-1 .43-1.563A6 6 0 1121.75 8.25z"/></svg>
+        </div>
+        <h1>Continue to Single Sign-On</h1>
+        <p class="subtitle"><strong id="sso-org-name"></strong> uses SSO. You'll be redirected to your identity provider.</p>
+
+        <div id="sso-loading" class="sso-loading" hidden>
+          <div class="spinner spinner--sm"></div>
+          <span>Redirecting...</span>
+        </div>
+        <div id="sso-error" class="error-msg" hidden></div>
+
+        <div id="sso-actions">
+          <button id="sso-continue" class="btn btn--primary btn--full">Continue</button>
+          <div class="secondary-links">
+            <a href="#" id="sso-back">Back to organizations</a>
+          </div>
+        </div>
+
+        <div class="info-callout">
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd"/></svg>
+          <span>SSO path is chosen <em>after</em> you select the org. We do not show org options before authentication.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== S3 — Organization Home ===== -->
+    <section id="screen-home" class="screen">
+      <header class="topbar">
+        <div class="topbar__left">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="topbar__org-name" id="home-org-name"></span>
+          <button id="org-menu-toggle" class="topbar__dropdown-btn" aria-label="Organization menu">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+          </button>
+          <div id="org-menu" class="dropdown-menu" hidden>
+            <a href="#" id="menu-switch" class="dropdown-item">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M15.312 11.424a5.5 5.5 0 01-9.201 2.466l-.312-.311h2.433a.75.75 0 000-1.5H4.28a.75.75 0 00-.75.75v3.955a.75.75 0 001.5 0v-2.134l.228.228a7 7 0 0011.649-3.116.75.75 0 10-1.44-.422zm-10.117-3.87a.75.75 0 00-.394-.987 7 7 0 0111.649-3.116l.228.228V1.545a.75.75 0 011.5 0V5.5a.75.75 0 01-.75.75h-3.955a.75.75 0 010-1.5h2.433l-.312-.311a5.5 5.5 0 00-9.201 2.466.75.75 0 01-1.198-.451z" clip-rule="evenodd"/></svg>
+              Switch organization
+            </a>
+            <a href="#" id="menu-signout" class="dropdown-item dropdown-item--danger">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M3 4.25A2.25 2.25 0 015.25 2h5.5A2.25 2.25 0 0113 4.25v2a.75.75 0 01-1.5 0v-2a.75.75 0 00-.75-.75h-5.5a.75.75 0 00-.75.75v11.5c0 .414.336.75.75.75h5.5a.75.75 0 00.75-.75v-2a.75.75 0 011.5 0v2A2.25 2.25 0 0110.75 18h-5.5A2.25 2.25 0 013 15.75V4.25z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M19 10a.75.75 0 00-.75-.75H8.704l1.048-.943a.75.75 0 10-1.004-1.114l-2.5 2.25a.75.75 0 000 1.114l2.5 2.25a.75.75 0 101.004-1.114l-1.048-.943h9.546A.75.75 0 0019 10z" clip-rule="evenodd"/></svg>
+              Sign out
+            </a>
+          </div>
+        </div>
+        <div class="topbar__right">
+          <div class="avatar" id="home-avatar"></div>
+        </div>
+      </header>
+
+      <main class="dashboard">
+        <div class="dashboard__welcome">
+          <h1>Welcome to <span id="home-org-display"></span></h1>
+          <p class="subtitle">You're signed in as <strong id="home-email"></strong></p>
+        </div>
+
+        <div class="dashboard__cards">
+          <div class="dash-card">
+            <div class="dash-card__icon" style="background:#EEF2FF;color:#4F46E5">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
+            </div>
+            <h3>Boards</h3>
+            <p class="dash-card__value">12</p>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card__icon" style="background:#FEF3C7;color:#D97706">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+            </div>
+            <h3>Members</h3>
+            <p class="dash-card__value">48</p>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card__icon" style="background:#DCFCE7;color:#16A34A">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="24" height="24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.745 3.745 0 011.043 3.296A3.745 3.745 0 0121 12z"/></svg>
+            </div>
+            <h3>Active sessions</h3>
+            <p class="dash-card__value">7</p>
+          </div>
+        </div>
+
+        <div class="security-banner" id="security-banner" hidden>
+          <svg viewBox="0 0 20 20" fill="currentColor" width="18" height="18"><path fill-rule="evenodd" d="M10 1a4.5 4.5 0 00-4.5 4.5V9H5a2 2 0 00-2 2v6a2 2 0 002 2h10a2 2 0 002-2v-6a2 2 0 00-2-2h-.5V5.5A4.5 4.5 0 0010 1zm3 8V5.5a3 3 0 10-6 0V9h6z" clip-rule="evenodd"/></svg>
+          <span id="security-banner-text"></span>
+        </div>
+      </main>
+    </section>
+
+    <!-- ===== P1 — iPad Account Home ===== -->
+    <section id="screen-ipad-home" class="screen">
+      <header class="topbar">
+        <div class="topbar__left">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="topbar__org-name">adam.ai</span>
+        </div>
+        <div class="topbar__right">
+          <button id="ipad-edit-btn" class="btn btn--ghost btn--sm">Edit</button>
+        </div>
+      </header>
+
+      <main class="ipad-home">
+        <div class="ipad-home__header">
+          <h1>Your Accounts</h1>
+          <p class="subtitle">Tap an account to sign in, or add a new one.</p>
+        </div>
+
+        <div id="ipad-tile-grid" class="tile-grid">
+          <!-- Tiles rendered by JS -->
+        </div>
+
+        <div class="ipad-home__actions">
+          <button id="ipad-add-account" class="btn btn--primary">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path d="M10.75 4.75a.75.75 0 00-1.5 0v4.5h-4.5a.75.75 0 000 1.5h4.5v4.5a.75.75 0 001.5 0v-4.5h4.5a.75.75 0 000-1.5h-4.5v-4.5z"/></svg>
+            Add account
+          </button>
+        </div>
+
+        <div id="ipad-pending-hint" class="info-callout" style="margin-top:16px" hidden>
+          <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z" clip-rule="evenodd"/></svg>
+          <span>Demo: Tap <strong>Edit</strong> to approve pending devices for testing.</span>
+        </div>
+
+        <div class="secondary-links" style="margin-top:32px">
+          <a href="#" id="ipad-back-platform">Back to prototype menu</a>
+        </div>
+      </main>
+    </section>
+
+    <!-- ===== P2 — Add Account (Region) ===== -->
+    <section id="screen-ipad-add" class="screen">
+      <div class="card card--ipad-add">
+        <div class="logo-small">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="logo-text">adam.ai</span>
+        </div>
+        <h1>Add account</h1>
+        <p class="subtitle">Select a region and sign in to configure an account on this device.</p>
+
+        <!-- Step 1: Region + credentials -->
+        <div id="ipad-add-step1">
+          <div class="field">
+            <label for="ipad-region">Region</label>
+            <select id="ipad-region" class="select-input">
+              <option value="" disabled selected>Select a region...</option>
+              <option value="KSA">KSA</option>
+              <option value="Global">Global</option>
+              <option value="Europe">Europe</option>
+              <option value="Asia Pacific">Asia Pacific</option>
+              <option value="Americas">Americas</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="ipad-add-email">Email address</label>
+            <input type="email" id="ipad-add-email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="ipad-add-password">Password</label>
+            <input type="password" id="ipad-add-password" placeholder="Enter your password" required>
+          </div>
+          <div id="ipad-add-error" class="error-msg" hidden></div>
+          <button id="ipad-add-signin" class="btn btn--primary btn--full">Sign in</button>
+          <a href="#" id="ipad-add-custom-link" class="custom-url-link">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M4.25 5.5a.75.75 0 00-.75.75v8.5c0 .414.336.75.75.75h8.5a.75.75 0 00.75-.75v-4a.75.75 0 011.5 0v4A2.25 2.25 0 0112.75 17h-8.5A2.25 2.25 0 012 14.75v-8.5A2.25 2.25 0 014.25 4h5a.75.75 0 010 1.5h-5z" clip-rule="evenodd"/><path fill-rule="evenodd" d="M6.194 12.753a.75.75 0 001.06.053L16.5 4.44v2.81a.75.75 0 001.5 0v-4.5a.75.75 0 00-.75-.75h-4.5a.75.75 0 000 1.5h2.553l-9.056 8.194a.75.75 0 00-.053 1.06z" clip-rule="evenodd"/></svg>
+            Or use a custom URL
+          </a>
+        </div>
+
+        <!-- Step 2: Org picker -->
+        <div id="ipad-add-step2" hidden>
+          <p class="step-label">Select an organization to add:</p>
+          <div id="ipad-add-orglist" class="org-list"></div>
+        </div>
+
+        <div class="secondary-links">
+          <a href="#" id="ipad-add-back">Cancel</a>
+        </div>
+
+        <div class="demo-hints" style="margin-top:24px">
+          <p class="demo-hints__title">Demo credentials</p>
+          <div class="demo-hint" data-target="ipad-add" data-email="martin@adam.ai">
+            <strong>martin@adam.ai</strong> / password
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P3 — Add Custom URL ===== -->
+    <section id="screen-ipad-custom" class="screen">
+      <div class="card card--ipad-add">
+        <div class="logo-small">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="logo-text">adam.ai</span>
+        </div>
+        <h1>Add custom URL</h1>
+        <p class="subtitle">Enter a custom environment URL and sign in.<br>Each URL is tied to a single organization.</p>
+
+        <!-- Step 1: URL + credentials -->
+        <div id="ipad-custom-step1">
+          <div class="field">
+            <label for="ipad-custom-url">Environment URL</label>
+            <input type="url" id="ipad-custom-url" placeholder="https://custom.adam.ai">
+          </div>
+          <div class="field">
+            <label for="ipad-custom-email">Email address</label>
+            <input type="email" id="ipad-custom-email" placeholder="you@company.com" required>
+          </div>
+          <div class="field">
+            <label for="ipad-custom-password">Password</label>
+            <input type="password" id="ipad-custom-password" placeholder="Enter your password" required>
+          </div>
+          <div id="ipad-custom-error" class="error-msg" hidden></div>
+          <button id="ipad-custom-signin" class="btn btn--primary btn--full">Sign in</button>
+        </div>
+
+        <div class="secondary-links">
+          <a href="#" id="ipad-custom-back">Cancel</a>
+        </div>
+
+        <div class="demo-hints" style="margin-top:24px">
+          <p class="demo-hints__title">Demo credentials</p>
+          <div class="demo-hint" data-target="ipad-custom" data-email="martin@adam.ai">
+            <strong>martin@adam.ai</strong> / password
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== P4 — iPad Tile Password Prompt ===== -->
+    <section id="screen-ipad-password" class="screen">
+      <div class="card card--mfa">
+        <div class="logo-small">
+          <div class="logo-icon logo-icon--sm">a</div>
+          <span class="logo-text">adam.ai</span>
+        </div>
+        <div class="tile-auth-icon" id="ipad-pw-icon"></div>
+        <h1>Sign in to <span id="ipad-pw-org-name"></span></h1>
+        <p class="subtitle" id="ipad-pw-subtitle"></p>
+
+        <form id="ipad-pw-form" autocomplete="off">
+          <div class="field">
+            <label for="ipad-pw-input">Password</label>
+            <input type="password" id="ipad-pw-input" placeholder="Enter your password" required>
+          </div>
+          <div id="ipad-pw-error" class="error-msg" hidden></div>
+          <button type="submit" class="btn btn--primary btn--full">Sign in</button>
+        </form>
+
+        <div class="secondary-links">
+          <a href="#" id="ipad-pw-back">Back to accounts</a>
+        </div>
+
+        <p class="hint-text">Hint: enter <strong>password</strong></p>
+      </div>
+    </section>
+
+    <!-- ===== Confirmation Modal ===== -->
+    <div id="confirm-modal" class="modal-overlay" hidden>
+      <div class="modal-card">
+        <h2 id="modal-title"></h2>
+        <p id="modal-message" class="subtitle"></p>
+        <div class="modal-actions">
+          <button id="modal-secondary" class="btn btn--outline btn--full" hidden></button>
+          <div class="modal-actions__row">
+            <button id="modal-cancel" class="btn btn--outline">Cancel</button>
+            <button id="modal-confirm" class="btn btn--danger">Confirm</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
