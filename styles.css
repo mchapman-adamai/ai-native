@@ -1099,65 +1099,102 @@ h2 {
 }
 
 /* ============================================
-   Sync Screen (P5)
+   Background Sync Indicator (topbar)
    ============================================ */
 
-.sync-screen {
-  max-width: 480px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 60px 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  min-height: 100vh;
-  justify-content: center;
-}
-
-.sync-screen__header {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.sync-screen__org-icon {
-  width: 64px;
-  height: 64px;
-  border-radius: 16px;
+/* Indicator button in topbar */
+.sync-indicator {
+  position: relative;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: 700;
-  font-size: 26px;
-  color: white;
-  margin: 0 auto 24px;
-  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+  color: var(--text-muted);
+  transition: background var(--transition), color var(--transition);
 }
 
-.sync-screen__title {
-  font-size: 24px;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 8px;
-}
-
-.sync-screen__subtitle {
-  font-size: 15px;
+.sync-indicator:hover {
+  background: var(--bg);
   color: var(--text-secondary);
-  line-height: 1.5;
+}
+
+/* Show/hide icon based on state */
+.sync-indicator__icon--syncing { display: none; }
+.sync-indicator__icon--done    { display: none; }
+
+.sync-indicator.is-syncing .sync-indicator__icon--syncing { display: block; animation: syncSpin 1.5s linear infinite; }
+.sync-indicator.is-syncing .sync-indicator__icon--done    { display: none; }
+.sync-indicator.is-done .sync-indicator__icon--syncing    { display: none; }
+.sync-indicator.is-done .sync-indicator__icon--done       { display: block; color: var(--success); }
+
+/* Idle state — show sync icon static */
+.sync-indicator:not(.is-syncing):not(.is-done) .sync-indicator__icon--syncing { display: block; }
+
+@keyframes syncSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Pulsing activity dot */
+.sync-indicator.is-syncing::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--primary);
+  animation: syncPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: 0.5; transform: scale(0.75); }
+}
+
+/* Dropdown panel */
+.sync-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 8px;
+  width: 280px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+  z-index: 30;
+  overflow: hidden;
+}
+
+.sync-dropdown__header {
+  padding: 12px 16px 8px;
+}
+
+.sync-dropdown__title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
 }
 
 /* Progress bar */
-.sync-screen__progress {
-  width: 100%;
+.sync-dropdown__progress {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-bottom: 32px;
+  gap: 10px;
+  padding: 6px 16px 10px;
+  border-bottom: 1px solid var(--border);
 }
 
 .sync-progress-bar {
   flex: 1;
-  height: 8px;
+  height: 4px;
   background: var(--border);
   border-radius: 999px;
   overflow: hidden;
@@ -1172,127 +1209,69 @@ h2 {
 }
 
 .sync-progress-label {
-  font-size: 13px;
+  font-size: 11px;
   font-weight: 600;
-  color: var(--text-secondary);
-  min-width: 36px;
+  color: var(--text-muted);
+  min-width: 28px;
   text-align: right;
 }
 
-/* Sync checklist */
-.sync-checklist {
-  width: 100%;
+/* Item list */
+.sync-dropdown__list {
   list-style: none;
-  padding: 0;
-  margin: 0 0 40px;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
+  padding: 4px 8px 8px;
+  margin: 0;
 }
 
-.sync-checklist__item {
+.sync-item {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  transition: background 0.3s ease, opacity 0.3s ease;
-  opacity: 0.4;
+  gap: 10px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease, opacity 0.3s ease;
+  opacity: 0.35;
 }
 
-.sync-checklist__item.is-active {
+.sync-item.is-active {
   opacity: 1;
   background: var(--primary-light);
 }
 
-.sync-checklist__item.is-done {
-  opacity: 1;
+.sync-item.is-done {
+  opacity: 0.7;
 }
 
-/* Icon states */
-.sync-checklist__icon {
-  width: 20px;
-  height: 20px;
+/* Item icons */
+.sync-item__icon {
+  width: 16px;
+  height: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
 }
 
-.sync-checklist__icon--pending {
-  color: var(--text-muted);
-}
+.sync-item__icon--pending { color: var(--text-muted); }
+.sync-item__icon--active  { display: none; color: var(--primary); animation: syncSpin 1s linear infinite; }
+.sync-item__icon--done    { display: none; color: var(--success); }
 
-.sync-checklist__icon--active {
-  display: none;
-  color: var(--primary);
-  animation: syncSpin 1s linear infinite;
-}
+.sync-item.is-active .sync-item__icon--pending { display: none; }
+.sync-item.is-active .sync-item__icon--active  { display: flex; }
+.sync-item.is-active .sync-item__icon--done    { display: none; }
 
-.sync-checklist__icon--done {
-  display: none;
-  color: var(--success);
-}
+.sync-item.is-done .sync-item__icon--pending { display: none; }
+.sync-item.is-done .sync-item__icon--active  { display: none; }
+.sync-item.is-done .sync-item__icon--done    { display: flex; }
 
-.sync-checklist__item.is-active .sync-checklist__icon--pending { display: none; }
-.sync-checklist__item.is-active .sync-checklist__icon--active  { display: flex; }
-.sync-checklist__item.is-active .sync-checklist__icon--done    { display: none; }
-
-.sync-checklist__item.is-done .sync-checklist__icon--pending { display: none; }
-.sync-checklist__item.is-done .sync-checklist__icon--active  { display: none; }
-.sync-checklist__item.is-done .sync-checklist__icon--done    { display: flex; }
-
-@keyframes syncSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-.sync-checklist__label {
-  font-size: 15px;
+.sync-item__label {
+  font-size: 13px;
   font-weight: 500;
   color: var(--text);
 }
 
-.sync-checklist__item.is-done .sync-checklist__label {
+.sync-item.is-done .sync-item__label {
   color: var(--text-secondary);
-}
-
-/* Footer / continue */
-.sync-screen__footer {
-  width: 100%;
-  text-align: center;
-}
-
-.sync-screen__footer .btn:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.sync-screen__skip-hint {
-  margin-top: 14px;
-  font-size: 13px;
-  color: var(--text-muted);
-}
-
-.sync-screen__skip-hint a {
-  color: var(--primary);
-  text-decoration: none;
-  font-weight: 500;
-}
-
-.sync-screen__skip-hint a:hover {
-  text-decoration: underline;
-}
-
-/* Sync complete state — pulse the checkmark */
-@keyframes syncCheckPulse {
-  0%   { transform: scale(1); }
-  50%  { transform: scale(1.2); }
-  100% { transform: scale(1); }
-}
-
-.sync-checklist__item.is-done .sync-checklist__icon--done svg {
-  animation: syncCheckPulse 0.3s ease;
 }
 
 /* ============================================

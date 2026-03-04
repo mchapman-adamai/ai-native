@@ -305,8 +305,6 @@ mfaForm.addEventListener('submit', (e) => {
   // Mark iPad tile as signed in if applicable
   if (state.ipadTileAuth) {
     markTileSignedIn();
-    showSyncScreen(state.selectedOrg, () => enterOrg(state.selectedOrg));
-    return;
   }
 
   enterOrg(state.selectedOrg);
@@ -350,8 +348,6 @@ document.getElementById('sso-continue').addEventListener('click', () => {
     // Mark iPad tile as signed in if applicable
     if (state.ipadTileAuth) {
       markTileSignedIn();
-      showSyncScreen(state.selectedOrg, () => enterOrg(state.selectedOrg));
-      return;
     }
 
     enterOrg(state.selectedOrg);
@@ -392,8 +388,19 @@ function enterOrg(org) {
     banner.hidden = true;
   }
 
-  // Close dropdown if open
+  // Close dropdowns if open
   document.getElementById('org-menu').hidden = true;
+  document.getElementById('sync-dropdown').hidden = true;
+
+  // Show/hide sync indicator based on mode — sync is iPad only
+  const syncIndicator = document.getElementById('sync-indicator');
+  if (state.mode === 'ipad') {
+    syncIndicator.style.display = '';
+    // Start background sync after a brief moment
+    setTimeout(() => startBackgroundSync(org), 500);
+  } else {
+    syncIndicator.style.display = 'none';
+  }
 
   // Update menu labels for iPad vs web context
   const switchLink = document.getElementById('menu-switch');
@@ -535,104 +542,108 @@ function markTileSignedIn() {
 }
 
 // ============================================
-// P5: iPad Sync Screen
+// Background Sync Indicator
 // ============================================
 
-let syncTimeout = null;
+let syncTimers = [];
 
-function showSyncScreen(org, callback) {
-  // Set up org icon and name
-  const iconEl = document.getElementById('sync-org-icon');
-  iconEl.style.background = org.color;
-  iconEl.textContent = org.initial;
-  document.getElementById('sync-org-name').textContent = org.name;
+function startBackgroundSync(org) {
+  // Clear any previous sync timers
+  syncTimers.forEach((t) => clearTimeout(t));
+  syncTimers = [];
 
-  // Reset all checklist items
-  const items = document.querySelectorAll('.sync-checklist__item');
+  const indicator = document.getElementById('sync-indicator');
+  const dropdown = document.getElementById('sync-dropdown');
+  const statusText = document.getElementById('sync-status-text');
+  const progressFill = document.getElementById('sync-progress-fill');
+  const progressLabel = document.getElementById('sync-progress-label');
+
+  // Reset state
+  indicator.classList.add('is-syncing');
+  indicator.classList.remove('is-done');
+  statusText.textContent = 'Syncing content…';
+
+  // Reset progress bar
+  progressFill.style.transition = 'none';
+  progressFill.style.width = '0%';
+  progressFill.offsetHeight; // force reflow
+  progressFill.style.transition = 'width 0.5s cubic-bezier(.4,0,.2,1)';
+  progressLabel.textContent = '0%';
+
+  // Reset checklist items
+  const items = dropdown.querySelectorAll('.sync-item');
   items.forEach((item) => {
     item.classList.remove('is-active', 'is-done');
   });
 
-  // Reset progress
-  const progressFill = document.getElementById('sync-progress-fill');
-  const progressLabel = document.getElementById('sync-progress-label');
-  progressFill.style.transition = 'none';
-  progressFill.style.width = '0%';
-  // Force reflow
-  progressFill.offsetHeight;
-  progressFill.style.transition = 'width 0.5s cubic-bezier(.4,0,.2,1)';
-  progressLabel.textContent = '0%';
-
-  // Reset buttons
-  const continueBtn = document.getElementById('sync-continue');
-  continueBtn.disabled = true;
-  document.getElementById('sync-skip-hint').hidden = true;
-
-  showScreen('ipad-sync');
-
-  // Animate through the sync items sequentially
-  const syncItems = [
+  // Animate sync items in background
+  const syncSteps = [
     { key: 'meetings', duration: 800, progress: 25 },
     { key: 'agendas', duration: 600, progress: 50 },
     { key: 'documents', duration: 1400, progress: 85 },
     { key: 'annotations', duration: 700, progress: 100 },
   ];
 
-  let delay = 400; // initial delay before starting
+  let delay = 300;
 
-  // Show skip hint after a short moment
-  setTimeout(() => {
-    document.getElementById('sync-skip-hint').hidden = false;
-  }, 1200);
+  syncSteps.forEach((step, index) => {
+    const itemEl = dropdown.querySelector(`.sync-item[data-sync="${step.key}"]`);
 
-  syncItems.forEach((syncItem, index) => {
-    const itemEl = document.querySelector(`.sync-checklist__item[data-sync="${syncItem.key}"]`);
+    // Mark active
+    syncTimers.push(
+      setTimeout(() => {
+        itemEl.classList.add('is-active');
+        const prevProgress = index === 0 ? 5 : syncSteps[index - 1].progress;
+        progressFill.style.width = prevProgress + '%';
+        progressLabel.textContent = prevProgress + '%';
+        statusText.textContent = itemEl.dataset.label + '…';
+      }, delay)
+    );
 
-    // Start item (mark active)
-    syncTimeout = setTimeout(() => {
-      itemEl.classList.add('is-active');
-      progressFill.style.width = (index === 0 ? 5 : syncItems[index - 1].progress) + '%';
-      progressLabel.textContent = (index === 0 ? 5 : syncItems[index - 1].progress) + '%';
-    }, delay);
+    delay += step.duration;
 
-    delay += syncItem.duration;
+    // Mark done
+    syncTimers.push(
+      setTimeout(() => {
+        itemEl.classList.remove('is-active');
+        itemEl.classList.add('is-done');
+        progressFill.style.width = step.progress + '%';
+        progressLabel.textContent = step.progress + '%';
 
-    // Complete item (mark done)
-    syncTimeout = setTimeout(() => {
-      itemEl.classList.remove('is-active');
-      itemEl.classList.add('is-done');
-      progressFill.style.width = syncItem.progress + '%';
-      progressLabel.textContent = syncItem.progress + '%';
+        // All done
+        if (index === syncSteps.length - 1) {
+          setTimeout(() => {
+            indicator.classList.remove('is-syncing');
+            indicator.classList.add('is-done');
+            statusText.textContent = 'All content synced';
 
-      // On last item completion, enable continue button
-      if (index === syncItems.length - 1) {
-        setTimeout(() => {
-          continueBtn.disabled = false;
-          document.getElementById('sync-skip-hint').hidden = true;
-          document.getElementById('sync-subtitle').innerHTML =
-            '<strong>' + org.name + '</strong> is ready';
-          document.getElementById('sync-screen-title')
-            ? null
-            : (document.querySelector('.sync-screen__title').textContent =
-                'Your workspace is ready');
-        }, 300);
-      }
-    }, delay);
+            // Auto-hide the done state after a while
+            syncTimers.push(
+              setTimeout(() => {
+                indicator.classList.remove('is-done');
+              }, 8000)
+            );
+          }, 400);
+        }
+      }, delay)
+    );
 
-    delay += 200; // gap between items
+    delay += 200;
   });
-
-  // Continue button handler
-  continueBtn.onclick = () => {
-    if (callback) callback();
-  };
-
-  // Skip link handler
-  document.getElementById('sync-skip').onclick = (e) => {
-    e.preventDefault();
-    if (callback) callback();
-  };
 }
+
+// Toggle sync dropdown
+document.getElementById('sync-indicator').addEventListener('click', (e) => {
+  e.stopPropagation();
+  const dropdown = document.getElementById('sync-dropdown');
+  dropdown.hidden = !dropdown.hidden;
+});
+
+// Close dropdown on outside click
+document.addEventListener('click', () => {
+  const dropdown = document.getElementById('sync-dropdown');
+  if (dropdown) dropdown.hidden = true;
+});
 
 // ============================================
 // P0: Platform Chooser
@@ -1105,9 +1116,9 @@ document.getElementById('ipad-pw-form').addEventListener('submit', (e) => {
     state.ipadTileAuth = true;
     showSSO(acct.org);
   } else {
-    // No extra security — mark signed in, show sync, then enter
+    // No extra security — mark signed in and enter
     markTileSignedIn();
-    showSyncScreen(acct.org, () => enterOrg(acct.org));
+    enterOrg(acct.org);
   }
 });
 
