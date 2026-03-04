@@ -1099,6 +1099,203 @@ h2 {
 }
 
 /* ============================================
+   Sync Screen (P5)
+   ============================================ */
+
+.sync-screen {
+  max-width: 480px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 60px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  justify-content: center;
+}
+
+.sync-screen__header {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.sync-screen__org-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 26px;
+  color: white;
+  margin: 0 auto 24px;
+  box-shadow: 0 4px 12px rgba(0,0,0,.15);
+}
+
+.sync-screen__title {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.sync-screen__subtitle {
+  font-size: 15px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* Progress bar */
+.sync-screen__progress {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+
+.sync-progress-bar {
+  flex: 1;
+  height: 8px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sync-progress-bar__fill {
+  width: 0%;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(.4,0,.2,1);
+}
+
+.sync-progress-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* Sync checklist */
+.sync-checklist {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.sync-checklist__item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: var(--radius-sm);
+  transition: background 0.3s ease, opacity 0.3s ease;
+  opacity: 0.4;
+}
+
+.sync-checklist__item.is-active {
+  opacity: 1;
+  background: var(--primary-light);
+}
+
+.sync-checklist__item.is-done {
+  opacity: 1;
+}
+
+/* Icon states */
+.sync-checklist__icon {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sync-checklist__icon--pending {
+  color: var(--text-muted);
+}
+
+.sync-checklist__icon--active {
+  display: none;
+  color: var(--primary);
+  animation: syncSpin 1s linear infinite;
+}
+
+.sync-checklist__icon--done {
+  display: none;
+  color: var(--success);
+}
+
+.sync-checklist__item.is-active .sync-checklist__icon--pending { display: none; }
+.sync-checklist__item.is-active .sync-checklist__icon--active  { display: flex; }
+.sync-checklist__item.is-active .sync-checklist__icon--done    { display: none; }
+
+.sync-checklist__item.is-done .sync-checklist__icon--pending { display: none; }
+.sync-checklist__item.is-done .sync-checklist__icon--active  { display: none; }
+.sync-checklist__item.is-done .sync-checklist__icon--done    { display: flex; }
+
+@keyframes syncSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.sync-checklist__label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.sync-checklist__item.is-done .sync-checklist__label {
+  color: var(--text-secondary);
+}
+
+/* Footer / continue */
+.sync-screen__footer {
+  width: 100%;
+  text-align: center;
+}
+
+.sync-screen__footer .btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.sync-screen__skip-hint {
+  margin-top: 14px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.sync-screen__skip-hint a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.sync-screen__skip-hint a:hover {
+  text-decoration: underline;
+}
+
+/* Sync complete state — pulse the checkmark */
+@keyframes syncCheckPulse {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+.sync-checklist__item.is-done .sync-checklist__icon--done svg {
+  animation: syncCheckPulse 0.3s ease;
+}
+
+/* ============================================
    Responsive — iPad + mobile
    ============================================ */
 

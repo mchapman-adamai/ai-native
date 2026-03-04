@@ -435,6 +435,82 @@
       </div>
     </section>
 
+    <!-- ===== P5 — iPad Sync Screen ===== -->
+    <section id="screen-ipad-sync" class="screen">
+      <div class="sync-screen">
+        <div class="sync-screen__header">
+          <div class="sync-screen__org-icon" id="sync-org-icon"></div>
+          <h1 class="sync-screen__title">Preparing your workspace</h1>
+          <p class="sync-screen__subtitle" id="sync-subtitle">Setting up <strong id="sync-org-name"></strong> on this device…</p>
+        </div>
+
+        <div class="sync-screen__progress">
+          <div class="sync-progress-bar">
+            <div class="sync-progress-bar__fill" id="sync-progress-fill"></div>
+          </div>
+          <span class="sync-progress-label" id="sync-progress-label">0%</span>
+        </div>
+
+        <ul class="sync-checklist" id="sync-checklist">
+          <li class="sync-checklist__item" data-sync="meetings">
+            <span class="sync-checklist__icon sync-checklist__icon--pending">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><circle cx="10" cy="10" r="4" opacity="0.25"/></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--active">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="10" cy="10" r="6" stroke-dasharray="38" stroke-dashoffset="38"><animate attributeName="stroke-dashoffset" from="38" to="0" dur="0.6s" fill="freeze"/></circle></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--done">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            </span>
+            <span class="sync-checklist__label">Meetings</span>
+          </li>
+          <li class="sync-checklist__item" data-sync="agendas">
+            <span class="sync-checklist__icon sync-checklist__icon--pending">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><circle cx="10" cy="10" r="4" opacity="0.25"/></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--active">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="10" cy="10" r="6" stroke-dasharray="38" stroke-dashoffset="38"><animate attributeName="stroke-dashoffset" from="38" to="0" dur="0.6s" fill="freeze"/></circle></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--done">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            </span>
+            <span class="sync-checklist__label">Agenda updates</span>
+          </li>
+          <li class="sync-checklist__item" data-sync="documents">
+            <span class="sync-checklist__icon sync-checklist__icon--pending">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><circle cx="10" cy="10" r="4" opacity="0.25"/></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--active">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="10" cy="10" r="6" stroke-dasharray="38" stroke-dashoffset="38"><animate attributeName="stroke-dashoffset" from="38" to="0" dur="0.6s" fill="freeze"/></circle></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--done">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            </span>
+            <span class="sync-checklist__label">Documents downloading</span>
+          </li>
+          <li class="sync-checklist__item" data-sync="annotations">
+            <span class="sync-checklist__icon sync-checklist__icon--pending">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><circle cx="10" cy="10" r="4" opacity="0.25"/></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--active">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="10" cy="10" r="6" stroke-dasharray="38" stroke-dashoffset="38"><animate attributeName="stroke-dashoffset" from="38" to="0" dur="0.6s" fill="freeze"/></circle></svg>
+            </span>
+            <span class="sync-checklist__icon sync-checklist__icon--done">
+              <svg viewBox="0 0 20 20" fill="currentColor" width="16" height="16"><path fill-rule="evenodd" d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z" clip-rule="evenodd"/></svg>
+            </span>
+            <span class="sync-checklist__label">Annotations syncing</span>
+          </li>
+        </ul>
+
+        <div class="sync-screen__footer">
+          <button id="sync-continue" class="btn btn--primary btn--full" disabled>Continue</button>
+          <p class="sync-screen__skip-hint" id="sync-skip-hint" hidden>
+            <a href="#" id="sync-skip">Continue using the app</a> — sync will complete in the background
+          </p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===== Confirmation Modal ===== -->
     <div id="confirm-modal" class="modal-overlay" hidden>
       <div class="modal-card">

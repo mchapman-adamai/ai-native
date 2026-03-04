@@ -305,6 +305,8 @@ mfaForm.addEventListener('submit', (e) => {
   // Mark iPad tile as signed in if applicable
   if (state.ipadTileAuth) {
     markTileSignedIn();
+    showSyncScreen(state.selectedOrg, () => enterOrg(state.selectedOrg));
+    return;
   }
 
   enterOrg(state.selectedOrg);
@@ -348,6 +350,8 @@ document.getElementById('sso-continue').addEventListener('click', () => {
     // Mark iPad tile as signed in if applicable
     if (state.ipadTileAuth) {
       markTileSignedIn();
+      showSyncScreen(state.selectedOrg, () => enterOrg(state.selectedOrg));
+      return;
     }
 
     enterOrg(state.selectedOrg);
@@ -528,6 +532,106 @@ function markTileSignedIn() {
     }
   }
   state.ipadTileAuth = false;
+}
+
+// ============================================
+// P5: iPad Sync Screen
+// ============================================
+
+let syncTimeout = null;
+
+function showSyncScreen(org, callback) {
+  // Set up org icon and name
+  const iconEl = document.getElementById('sync-org-icon');
+  iconEl.style.background = org.color;
+  iconEl.textContent = org.initial;
+  document.getElementById('sync-org-name').textContent = org.name;
+
+  // Reset all checklist items
+  const items = document.querySelectorAll('.sync-checklist__item');
+  items.forEach((item) => {
+    item.classList.remove('is-active', 'is-done');
+  });
+
+  // Reset progress
+  const progressFill = document.getElementById('sync-progress-fill');
+  const progressLabel = document.getElementById('sync-progress-label');
+  progressFill.style.transition = 'none';
+  progressFill.style.width = '0%';
+  // Force reflow
+  progressFill.offsetHeight;
+  progressFill.style.transition = 'width 0.5s cubic-bezier(.4,0,.2,1)';
+  progressLabel.textContent = '0%';
+
+  // Reset buttons
+  const continueBtn = document.getElementById('sync-continue');
+  continueBtn.disabled = true;
+  document.getElementById('sync-skip-hint').hidden = true;
+
+  showScreen('ipad-sync');
+
+  // Animate through the sync items sequentially
+  const syncItems = [
+    { key: 'meetings', duration: 800, progress: 25 },
+    { key: 'agendas', duration: 600, progress: 50 },
+    { key: 'documents', duration: 1400, progress: 85 },
+    { key: 'annotations', duration: 700, progress: 100 },
+  ];
+
+  let delay = 400; // initial delay before starting
+
+  // Show skip hint after a short moment
+  setTimeout(() => {
+    document.getElementById('sync-skip-hint').hidden = false;
+  }, 1200);
+
+  syncItems.forEach((syncItem, index) => {
+    const itemEl = document.querySelector(`.sync-checklist__item[data-sync="${syncItem.key}"]`);
+
+    // Start item (mark active)
+    syncTimeout = setTimeout(() => {
+      itemEl.classList.add('is-active');
+      progressFill.style.width = (index === 0 ? 5 : syncItems[index - 1].progress) + '%';
+      progressLabel.textContent = (index === 0 ? 5 : syncItems[index - 1].progress) + '%';
+    }, delay);
+
+    delay += syncItem.duration;
+
+    // Complete item (mark done)
+    syncTimeout = setTimeout(() => {
+      itemEl.classList.remove('is-active');
+      itemEl.classList.add('is-done');
+      progressFill.style.width = syncItem.progress + '%';
+      progressLabel.textContent = syncItem.progress + '%';
+
+      // On last item completion, enable continue button
+      if (index === syncItems.length - 1) {
+        setTimeout(() => {
+          continueBtn.disabled = false;
+          document.getElementById('sync-skip-hint').hidden = true;
+          document.getElementById('sync-subtitle').innerHTML =
+            '<strong>' + org.name + '</strong> is ready';
+          document.getElementById('sync-screen-title')
+            ? null
+            : (document.querySelector('.sync-screen__title').textContent =
+                'Your workspace is ready');
+        }, 300);
+      }
+    }, delay);
+
+    delay += 200; // gap between items
+  });
+
+  // Continue button handler
+  continueBtn.onclick = () => {
+    if (callback) callback();
+  };
+
+  // Skip link handler
+  document.getElementById('sync-skip').onclick = (e) => {
+    e.preventDefault();
+    if (callback) callback();
+  };
 }
 
 // ============================================
@@ -1001,9 +1105,9 @@ document.getElementById('ipad-pw-form').addEventListener('submit', (e) => {
     state.ipadTileAuth = true;
     showSSO(acct.org);
   } else {
-    // No extra security — mark signed in and enter
+    // No extra security — mark signed in, show sync, then enter
     markTileSignedIn();
-    enterOrg(acct.org);
+    showSyncScreen(acct.org, () => enterOrg(acct.org));
   }
 });
 
