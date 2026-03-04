@@ -578,10 +578,13 @@ function startBackgroundSync(org) {
 
   // Animate sync items in background
   const syncSteps = [
-    { key: 'meetings', duration: 800, progress: 25 },
-    { key: 'agendas', duration: 600, progress: 50 },
-    { key: 'documents', duration: 1400, progress: 85 },
-    { key: 'annotations', duration: 700, progress: 100 },
+    { key: 'uploading', duration: 600, progress: 8 },
+    { key: 'meetings', duration: 800, progress: 22 },
+    { key: 'resolutions', duration: 600, progress: 38 },
+    { key: 'minutes', duration: 500, progress: 52 },
+    { key: 'reading-rooms', duration: 500, progress: 65 },
+    { key: 'documents', duration: 1200, progress: 88 },
+    { key: 'annotations', duration: 600, progress: 100 },
   ];
 
   let delay = 300;
@@ -1018,11 +1021,21 @@ function renderIPadAddOrgList(containerId, orgs) {
     card.setAttribute('role', 'button');
     card.setAttribute('tabindex', alreadyAdded ? '-1' : '0');
 
+    // Security demo hint for prototype
+    let demoHint = '';
+    if (!alreadyAdded) {
+      if (org.deviceRegistration === 'manual') demoHint = 'Demonstrates: Device approval';
+      else if (org.security.includes('mfa')) demoHint = 'Demonstrates: MFA';
+      else if (org.security.includes('sso')) demoHint = 'Demonstrates: SSO';
+      else demoHint = 'Demonstrates: Standard login';
+    }
+
     card.innerHTML = `
       <div class="org-card__icon" style="background:${org.color}">${org.initial}</div>
       <div class="org-card__info">
         <div class="org-card__name">${org.name}</div>
         <div class="org-card__label">${alreadyAdded ? 'Already configured' : org.label}</div>
+        ${demoHint ? `<div class="org-card__demo-hint">${demoHint}</div>` : ''}
       </div>
       <div class="org-card__arrow">
         ${alreadyAdded
@@ -1125,4 +1138,32 @@ document.getElementById('ipad-pw-form').addEventListener('submit', (e) => {
 document.getElementById('ipad-pw-back').addEventListener('click', (e) => {
   e.preventDefault();
   showIPadHome();
+});
+
+// ============================================
+// Sync replay link
+// ============================================
+
+document.getElementById('sync-replay').addEventListener('click', (e) => {
+  e.preventDefault();
+  e.stopPropagation();
+  if (state.selectedOrg) {
+    startBackgroundSync(state.selectedOrg);
+  }
+});
+
+// ============================================
+// Hint auto-fill links
+// ============================================
+
+document.getElementById('mfa-hint-fill').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('mfa-code').value = VALID_MFA;
+  document.getElementById('mfa-code').focus();
+});
+
+document.getElementById('ipad-pw-hint-fill').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('ipad-pw-input').value = 'password';
+  document.getElementById('ipad-pw-input').focus();
 });

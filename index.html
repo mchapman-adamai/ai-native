@@ -169,7 +169,7 @@
           <a href="#" id="mfa-back">Back to organizations</a>
         </div>
 
-        <p class="hint-text">Hint: enter <strong>123456</strong> to verify</p>
+        <p class="hint-text">Hint: <a href="#" id="mfa-hint-fill" class="hint-link">enter <strong>123456</strong></a> to verify</p>
       </div>
     </section>
 
@@ -245,23 +245,47 @@
               <span class="sync-progress-label" id="sync-progress-label">0%</span>
             </div>
             <ul class="sync-dropdown__list">
+              <li class="sync-item" data-sync="uploading" data-label="Uploading offline changes">
+                <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
+                <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
+                <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
+                <span class="sync-item__label">Offline changes</span>
+                <span class="sync-item__count">6</span>
+              </li>
               <li class="sync-item" data-sync="meetings" data-label="Syncing meetings">
                 <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
                 <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
                 <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
                 <span class="sync-item__label">Meetings</span>
+                <span class="sync-item__count">4</span>
               </li>
-              <li class="sync-item" data-sync="agendas" data-label="Syncing agendas">
+              <li class="sync-item" data-sync="resolutions" data-label="Downloading resolutions">
                 <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
                 <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
                 <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
-                <span class="sync-item__label">Agenda updates</span>
+                <span class="sync-item__label">Resolutions</span>
+                <span class="sync-item__count">3</span>
+              </li>
+              <li class="sync-item" data-sync="minutes" data-label="Downloading minutes">
+                <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
+                <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
+                <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
+                <span class="sync-item__label">Minutes</span>
+                <span class="sync-item__count">2</span>
+              </li>
+              <li class="sync-item" data-sync="reading-rooms" data-label="Downloading reading rooms">
+                <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
+                <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
+                <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
+                <span class="sync-item__label">Reading rooms</span>
+                <span class="sync-item__count">2</span>
               </li>
               <li class="sync-item" data-sync="documents" data-label="Downloading documents">
                 <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
                 <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
                 <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
                 <span class="sync-item__label">Documents</span>
+                <span class="sync-item__count">3</span>
               </li>
               <li class="sync-item" data-sync="annotations" data-label="Syncing annotations">
                 <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
@@ -270,6 +294,12 @@
                 <span class="sync-item__label">Annotations</span>
               </li>
             </ul>
+            <div class="sync-dropdown__footer">
+              <a href="#" id="sync-replay" class="sync-dropdown__replay">
+                <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M8 3a5 5 0 11-4.546 2.914.5.5 0 00-.908-.418A6 6 0 108 2V.5a.5.5 0 00-.854-.354l-1.75 1.75a.5.5 0 000 .708l1.75 1.75A.5.5 0 008 4V3z" clip-rule="evenodd"/></svg>
+                Replay sync
+              </a>
+            </div>
           </div>
 
           <div class="avatar" id="home-avatar"></div>
@@ -476,7 +506,7 @@
           <a href="#" id="ipad-pw-back">Back to accounts</a>
         </div>
 
-        <p class="hint-text">Hint: enter <strong>password</strong></p>
+        <p class="hint-text">Hint: <a href="#" id="ipad-pw-hint-fill" class="hint-link">enter <strong>password</strong></a></p>
       </div>
     </section>
 

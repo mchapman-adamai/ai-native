@@ -1274,6 +1274,73 @@ h2 {
   color: var(--text-secondary);
 }
 
+/* Item count badge */
+.sync-item__count {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-left: auto;
+  min-width: 16px;
+  text-align: right;
+}
+
+.sync-item.is-active .sync-item__count {
+  color: var(--primary);
+}
+
+.sync-item.is-done .sync-item__count {
+  color: var(--text-muted);
+  opacity: 0.6;
+}
+
+/* Sync dropdown footer with replay link */
+.sync-dropdown__footer {
+  padding: 8px 16px 10px;
+  border-top: 1px solid var(--border);
+  text-align: center;
+}
+
+.sync-dropdown__replay {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+.sync-dropdown__replay:hover {
+  color: var(--primary);
+}
+
+/* Clickable hint link */
+.hint-link {
+  color: var(--primary);
+  text-decoration: none;
+  cursor: pointer;
+  border-bottom: 1px dashed var(--primary);
+  transition: all var(--transition);
+}
+
+.hint-link:hover {
+  color: var(--primary-hover);
+  border-bottom-color: var(--primary-hover);
+}
+
+.hint-link strong {
+  color: inherit;
+}
+
+/* Org card demo hint */
+.org-card__demo-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  font-style: italic;
+}
+
 /* ============================================
    Responsive — iPad + mobile
    ============================================ */
