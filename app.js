@@ -576,6 +576,18 @@ function startBackgroundSync(org) {
     item.classList.remove('is-active', 'is-done');
   });
 
+  // Reset document sub-items
+  document.querySelectorAll('#sync-docs-list .sync-doc').forEach((doc) => {
+    doc.className = 'sync-doc';
+  });
+  const docBarFill = document.querySelector('.sync-doc__bar-fill');
+  if (docBarFill) {
+    docBarFill.style.transition = 'none';
+    docBarFill.style.width = '0%';
+    docBarFill.offsetHeight;
+    docBarFill.style.transition = 'width 1.5s cubic-bezier(.4,0,.2,1)';
+  }
+
   // Animate sync items in background
   const syncSteps = [
     { key: 'uploading', duration: 600, progress: 8 },
@@ -583,8 +595,8 @@ function startBackgroundSync(org) {
     { key: 'resolutions', duration: 600, progress: 38 },
     { key: 'minutes', duration: 500, progress: 52 },
     { key: 'reading-rooms', duration: 500, progress: 65 },
-    { key: 'documents', duration: 1200, progress: 88 },
-    { key: 'annotations', duration: 600, progress: 100 },
+    { key: 'annotations', duration: 600, progress: 78 },
+    { key: 'documents', duration: 2500, progress: 100 },
   ];
 
   let delay = 300;
@@ -596,6 +608,7 @@ function startBackgroundSync(org) {
     syncTimers.push(
       setTimeout(() => {
         itemEl.classList.add('is-active');
+        if (step.key === 'documents') animateDocSubItems();
         const prevProgress = index === 0 ? 5 : syncSteps[index - 1].progress;
         progressFill.style.width = prevProgress + '%';
         progressLabel.textContent = prevProgress + '%';
@@ -632,6 +645,35 @@ function startBackgroundSync(org) {
     );
 
     delay += 200;
+  });
+}
+
+function animateDocSubItems() {
+  const docs = document.querySelectorAll('#sync-docs-list .sync-doc');
+  let docDelay = 200;
+
+  docs.forEach((doc) => {
+    const targetState = doc.dataset.docState;
+
+    if (targetState === 'done') {
+      syncTimers.push(setTimeout(() => {
+        doc.classList.add('is-done');
+      }, docDelay));
+      docDelay += 150;
+    } else if (targetState === 'downloading') {
+      syncTimers.push(setTimeout(() => {
+        doc.classList.add('is-downloading');
+        const barFill = doc.querySelector('.sync-doc__bar-fill');
+        if (barFill) barFill.style.width = '67%';
+      }, docDelay));
+      docDelay += 300;
+    } else if (targetState === 'error') {
+      syncTimers.push(setTimeout(() => {
+        doc.classList.add('is-error');
+      }, docDelay));
+      docDelay += 200;
+    }
+    // 'pending' items stay as-is
   });
 }
 
@@ -1146,6 +1188,14 @@ document.getElementById('ipad-pw-back').addEventListener('click', (e) => {
 
 document.getElementById('sync-replay').addEventListener('click', (e) => {
   e.preventDefault();
+  e.stopPropagation();
+  if (state.selectedOrg) {
+    startBackgroundSync(state.selectedOrg);
+  }
+});
+
+// Force sync button
+document.getElementById('sync-force').addEventListener('click', (e) => {
   e.stopPropagation();
   if (state.selectedOrg) {
     startBackgroundSync(state.selectedOrg);

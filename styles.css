@@ -1164,7 +1164,7 @@ h2 {
   top: 100%;
   right: 0;
   margin-top: 8px;
-  width: 280px;
+  width: 340px;
   background: var(--card-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius);
@@ -1293,11 +1293,62 @@ h2 {
   opacity: 0.6;
 }
 
-/* Sync dropdown footer with replay link */
+/* Connection status in header */
+.sync-dropdown__connection {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--success);
+  margin-left: auto;
+  float: right;
+}
+
+.sync-connection__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  display: inline-block;
+}
+
+.sync-dropdown__connection.is-offline {
+  color: var(--text-muted);
+}
+
+.sync-dropdown__connection.is-offline .sync-connection__dot {
+  background: var(--text-muted);
+}
+
+/* Sync dropdown footer with actions */
 .sync-dropdown__footer {
-  padding: 8px 16px 10px;
+  padding: 8px 12px 10px;
   border-top: 1px solid var(--border);
-  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.sync-dropdown__sync-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+  color: white;
+  background: var(--primary);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.sync-dropdown__sync-btn:hover {
+  background: var(--primary-hover);
 }
 
 .sync-dropdown__replay {
@@ -1313,6 +1364,140 @@ h2 {
 
 .sync-dropdown__replay:hover {
   color: var(--primary);
+}
+
+/* Document sub-list inside sync dropdown */
+.sync-item--expandable {
+  flex-wrap: wrap;
+}
+
+.sync-docs {
+  display: none;
+  flex-basis: 100%;
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 6px 0 0;
+  max-height: 220px;
+  overflow-y: auto;
+  border-top: 1px dashed var(--border);
+}
+
+.sync-item--expandable.is-active .sync-docs,
+.sync-item--expandable.is-done .sync-docs {
+  display: block;
+}
+
+.sync-doc {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 3px 0;
+  flex-wrap: wrap;
+  opacity: 0.35;
+  transition: opacity 0.3s ease;
+}
+
+.sync-doc::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 5px;
+}
+
+.sync-doc.is-done {
+  opacity: 0.65;
+}
+
+.sync-doc.is-done::before {
+  background: var(--success);
+}
+
+.sync-doc.is-downloading {
+  opacity: 1;
+}
+
+.sync-doc.is-downloading::before {
+  background: var(--primary);
+  animation: syncPulse 1.5s ease-in-out infinite;
+}
+
+.sync-doc.is-error {
+  opacity: 1;
+}
+
+.sync-doc.is-error::before {
+  background: var(--error);
+}
+
+.sync-doc__name {
+  flex: 1;
+  min-width: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 11px;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.sync-doc.is-downloading .sync-doc__name {
+  color: var(--text);
+}
+
+.sync-doc.is-error .sync-doc__name {
+  color: var(--error);
+}
+
+.sync-doc__progress {
+  flex-basis: 100%;
+  padding-left: 12px;
+  margin-top: -1px;
+  margin-bottom: 3px;
+}
+
+.sync-doc__bar {
+  height: 2px;
+  background: var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 2px;
+  max-width: 140px;
+}
+
+.sync-doc__bar-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--primary);
+  border-radius: 999px;
+  transition: width 1.5s cubic-bezier(.4,0,.2,1);
+}
+
+.sync-doc__meta {
+  font-size: 10px;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+.sync-doc__error-msg {
+  flex-basis: 100%;
+  padding-left: 12px;
+  font-size: 10px;
+  color: var(--error);
+  line-height: 1.3;
+  margin-top: -1px;
+  margin-bottom: 3px;
+}
+
+.sync-docs::-webkit-scrollbar {
+  width: 3px;
+}
+
+.sync-docs::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 2px;
 }
 
 /* Clickable hint link */

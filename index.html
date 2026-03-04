@@ -237,6 +237,10 @@
           <div id="sync-dropdown" class="sync-dropdown" hidden>
             <div class="sync-dropdown__header">
               <span class="sync-dropdown__title" id="sync-status-text">Syncing content…</span>
+              <span class="sync-dropdown__connection" id="sync-connection">
+                <span class="sync-connection__dot"></span>
+                <span id="sync-connection-label">Online</span>
+              </span>
             </div>
             <div class="sync-dropdown__progress">
               <div class="sync-progress-bar">
@@ -280,24 +284,55 @@
                 <span class="sync-item__label">Reading rooms</span>
                 <span class="sync-item__count">2</span>
               </li>
-              <li class="sync-item" data-sync="documents" data-label="Downloading documents">
-                <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
-                <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
-                <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
-                <span class="sync-item__label">Documents</span>
-                <span class="sync-item__count">3</span>
-              </li>
               <li class="sync-item" data-sync="annotations" data-label="Syncing annotations">
                 <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
                 <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
                 <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
                 <span class="sync-item__label">Annotations</span>
               </li>
+              <li class="sync-item sync-item--expandable" data-sync="documents" data-label="Downloading documents">
+                <span class="sync-item__icon sync-item__icon--pending"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><circle cx="8" cy="8" r="3" opacity="0.25"/></svg></span>
+                <span class="sync-item__icon sync-item__icon--active"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="8" cy="8" r="5" stroke-dasharray="31" stroke-dashoffset="31"><animate attributeName="stroke-dashoffset" from="31" to="0" dur="0.5s" fill="freeze"/></circle></svg></span>
+                <span class="sync-item__icon sync-item__icon--done"><svg viewBox="0 0 16 16" fill="currentColor" width="14" height="14"><path fill-rule="evenodd" d="M13.363 3.322a.6.6 0 01.115.842l-6.4 8.4a.6.6 0 01-.902.06l-3.6-3.6a.6.6 0 11.848-.848l3.115 3.115 5.982-7.854a.6.6 0 01.842-.115z" clip-rule="evenodd"/></svg></span>
+                <span class="sync-item__label">Documents</span>
+                <span class="sync-item__count">16</span>
+                <ul class="sync-docs" id="sync-docs-list">
+                  <li class="sync-doc" data-doc-state="done"><span class="sync-doc__name">Finance Report for Month 8.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="done"><span class="sync-doc__name">People Report for Month 8.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="done"><span class="sync-doc__name">Chief Executive Officer's Report.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="done"><span class="sync-doc__name">Minutes.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="done"><span class="sync-doc__name">Performance KPI Report for Month 8.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="done"><span class="sync-doc__name">Matters Arising and Summary of Agreed Actions.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="done"><span class="sync-doc__name">Briefing from the Chair of the Quality Committee.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="downloading">
+                    <span class="sync-doc__name">Annual Ward Staffing Establishment Review 2025.pdf</span>
+                    <div class="sync-doc__progress">
+                      <div class="sync-doc__bar"><div class="sync-doc__bar-fill"></div></div>
+                      <span class="sync-doc__meta">8.7 of 13MB · 57KB/s</span>
+                    </div>
+                  </li>
+                  <li class="sync-doc" data-doc-state="error">
+                    <span class="sync-doc__name">Medicines Management Annual Report 2024-25.pdf</span>
+                    <div class="sync-doc__error-msg">Server error (500)</div>
+                  </li>
+                  <li class="sync-doc" data-doc-state="pending"><span class="sync-doc__name">Infection Prevention Q2 Report.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="pending"><span class="sync-doc__name">Learning from Deaths Q2 Report.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="pending"><span class="sync-doc__name">ICB System Report for Month 8.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="pending"><span class="sync-doc__name">Appendix to the Quality Committee Report.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="pending"><span class="sync-doc__name">Briefing from the Chair Development Committee.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="pending"><span class="sync-doc__name">Annual Assurance for the EPRR.pdf</span></li>
+                  <li class="sync-doc" data-doc-state="pending"><span class="sync-doc__name">Briefing from the Chair Investment &amp; Cash Committee.pdf</span></li>
+                </ul>
+              </li>
             </ul>
             <div class="sync-dropdown__footer">
+              <button id="sync-force" class="sync-dropdown__sync-btn">
+                <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M13.836 2.477a.5.5 0 01.11.694l-4.5 6.5a.5.5 0 01-.78.06L6.04 7.108a.5.5 0 11.72-.694l2.24 2.322 4.142-5.985a.5.5 0 01.694-.11zM8 3a5 5 0 11-4.546 2.914.5.5 0 00-.908-.418A6 6 0 108 2V.5a.5.5 0 00-.854-.354l-1.75 1.75a.5.5 0 000 .708l1.75 1.75A.5.5 0 008 4V3z" clip-rule="evenodd"/></svg>
+                Sync now
+              </button>
               <a href="#" id="sync-replay" class="sync-dropdown__replay">
                 <svg viewBox="0 0 16 16" fill="currentColor" width="12" height="12"><path fill-rule="evenodd" d="M8 3a5 5 0 11-4.546 2.914.5.5 0 00-.908-.418A6 6 0 108 2V.5a.5.5 0 00-.854-.354l-1.75 1.75a.5.5 0 000 .708l1.75 1.75A.5.5 0 008 4V3z" clip-rule="evenodd"/></svg>
-                Replay sync
+                Replay demo
               </a>
             </div>
           </div>
